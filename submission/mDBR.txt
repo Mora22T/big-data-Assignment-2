@@ -1,0 +1,195 @@
+// Database
+switched to db moviesDB
+
+// Query 1 (indexing): documents examined before the index
+1401
+
+// Query 1: index created
+genre_1_released_at_-1
+
+// Query 1: documents examined after the index
+23
+
+// Query 1: plan stage after the index
+IXSCAN
+
+// Query 1: result (first 10)
+[
+  {
+    name: 'The Curse of Humpty Dumpty',
+    released_at: '2021-11-26',
+    imdb_rating: '4/10'
+  },
+  { name: 'Sin', released_at: '2021-07-17', imdb_rating: '5.5/10' },
+  {
+    name: 'American Sasquatch',
+    released_at: '2020-08-11',
+    imdb_rating: '3.8/10'
+  },
+  {
+    name: 'A Deadly Legend',
+    released_at: '2020-07-24',
+    imdb_rating: '2.6/10'
+  },
+  {
+    name: 'Axed To Pieces',
+    released_at: '2020-05-11',
+    imdb_rating: '2.5/10'
+  },
+  { name: 'Homeless (VIII)', released_at: '2019-05-29', imdb_rating: '' },
+  {
+    name: 'Weekend Guests',
+    released_at: '2019-05-04',
+    imdb_rating: '7.1/10'
+  },
+  { name: 'Ghost Bait', released_at: '2019-04-04', imdb_rating: '' },
+  {
+    name: 'The House of Murderers',
+    released_at: '2019-04-01',
+    imdb_rating: '2.7/10'
+  },
+  {
+    name: 'Blood Of The Mummy',
+    released_at: '2019-03-16',
+    imdb_rating: '5.1/10'
+  }
+]
+
+// Query 2 (logical operators): result
+[
+  {
+    name: 'From Up on Poppy Hill',
+    genre: 'Animation, Anime',
+    country: 'Japan',
+    content_rating: '7+ (PG)'
+  },
+  {
+    name: 'Children Who Chase Lost Voices',
+    genre: 'Animation, Anime',
+    country: 'Japan',
+    content_rating: '7+ (PG)'
+  },
+  {
+    name: 'Aliens: The Big Think',
+    genre: 'Animation, Documentary',
+    country: 'United Kingdom',
+    content_rating: ''
+  },
+  {
+    name: 'Cranford',
+    genre: 'Animation, Drama',
+    country: 'United Kingdom',
+    content_rating: '7+ (TV-PG)'
+  },
+  {
+    name: 'Nutcracker Fantasy',
+    genre: 'Animation, Family',
+    country: 'Japan',
+    content_rating: 'All (G)'
+  },
+  {
+    name: 'The Secret World of Arrietty',
+    genre: 'Animation, Fantasy',
+    country: 'Japan',
+    content_rating: 'All (G)'
+  },
+  {
+    name: 'Miles Jupp: Fibber in the Heat',
+    genre: 'Comedy',
+    country: 'United Kingdom',
+    content_rating: ''
+  },
+  {
+    name: 'Surprise',
+    genre: 'Comedy, Drama',
+    country: 'United Kingdom',
+    content_rating: ''
+  },
+  {
+    name: 'Patrick',
+    genre: 'Comedy, Drama',
+    country: 'United Kingdom',
+    content_rating: '16+'
+  },
+  {
+    name: 'Mischievous Kiss: Love in Tokyo',
+    genre: 'Comedy, Drama',
+    country: 'Japan',
+    content_rating: ''
+  },
+  {
+    name: 'Come on Eileen',
+    genre: 'Comedy, Drama',
+    country: 'United Kingdom',
+    content_rating: ''
+  },
+  {
+    name: 'The Avengers',
+    genre: 'Comedy, Drama',
+    country: 'United Kingdom',
+    content_rating: '7+ (TV-PG)'
+  },
+  {
+    name: 'Oh! Invisible Man',
+    genre: 'Comedy, Science-Fiction',
+    country: 'Japan',
+    content_rating: ''
+  }
+]
+
+// Query 3 (bonus, aggregation): result
+[
+  { titles: 3, type: 'TV Show', genre: 'History', avgRating: 8 },
+  { titles: 9, type: 'TV Show', genre: 'Family', avgRating: 7.7 },
+  { titles: 1, type: 'Movie', genre: 'LGBTQ', avgRating: 7.7 },
+  { titles: 2, type: 'TV Show', genre: 'Sport', avgRating: 7.6 },
+  { titles: 2, type: 'TV Show', genre: 'Romance', avgRating: 7.5 },
+  { titles: 18, type: 'TV Show', genre: 'Drama', avgRating: 7.4 },
+  { titles: 1, type: 'TV Show', genre: 'Musical', avgRating: 7.4 },
+  {
+    titles: 1,
+    type: 'TV Show',
+    genre: 'Stand-up & Talk',
+    avgRating: 7.4
+  },
+  { titles: 13, type: 'Movie', genre: 'Musical', avgRating: 7.3 },
+  { titles: 28, type: 'Movie', genre: 'Biography', avgRating: 7.2 },
+  {
+    titles: 10,
+    type: 'TV Show',
+    genre: 'Action & Adventure',
+    avgRating: 7.2
+  },
+  { titles: 118, type: 'Movie', genre: 'Documentary', avgRating: 7.1 },
+  { titles: 1, type: 'TV Show', genre: 'Game Show', avgRating: 7.1 },
+  { titles: 1, type: 'TV Show', genre: 'Horror', avgRating: 7.1 },
+  { titles: 30, type: 'TV Show', genre: 'Documentary', avgRating: 7 },
+  { titles: 2, type: 'TV Show', genre: 'Crime', avgRating: 7 },
+  { titles: 47, type: 'Movie', genre: 'Animation', avgRating: 6.8 },
+  { titles: 1, type: 'TV Show', genre: 'Fantasy', avgRating: 6.8 },
+  { titles: 20, type: 'TV Show', genre: 'Reality', avgRating: 6.8 },
+  { titles: 6, type: 'TV Show', genre: 'Home & Garden', avgRating: 6.8 },
+  { titles: 19, type: 'TV Show', genre: 'Comedy', avgRating: 6.6 },
+  { titles: 13, type: 'TV Show', genre: 'Animation', avgRating: 6.5 },
+  { titles: 8, type: 'Movie', genre: 'Stand-up & Talk', avgRating: 6.5 },
+  { titles: 1, type: 'TV Show', genre: 'Food', avgRating: 6.4 },
+  { titles: 28, type: 'Movie', genre: 'Family', avgRating: 6.4 },
+  { titles: 44, type: 'Movie', genre: 'Crime', avgRating: 6.3 },
+  { titles: 10, type: 'Movie', genre: 'History', avgRating: 6.2 },
+  { titles: 270, type: 'Movie', genre: 'Drama', avgRating: 6.2 },
+  { titles: 2, type: 'TV Show', genre: 'Thriller', avgRating: 6.2 },
+  { titles: 76, type: 'Movie', genre: 'Romance', avgRating: 6.1 },
+  { titles: 111, type: 'Movie', genre: 'Comedy', avgRating: 5.9 },
+  { titles: 17, type: 'Movie', genre: 'Science-Fiction', avgRating: 5.9 },
+  { titles: 36, type: 'Movie', genre: 'Thriller', avgRating: 5.7 },
+  { titles: 22, type: 'Movie', genre: 'Fantasy', avgRating: 5.6 },
+  {
+    titles: 113,
+    type: 'Movie',
+    genre: 'Action & Adventure',
+    avgRating: 5.5
+  },
+  { titles: 40, type: 'Movie', genre: 'Mystery', avgRating: 5.2 },
+  { titles: 4, type: 'Movie', genre: 'Sport', avgRating: 5.2 },
+  { titles: 58, type: 'Movie', genre: 'Horror', avgRating: 4.3 }
+]

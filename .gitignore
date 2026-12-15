@@ -1,0 +1,6 @@
+TEAM_GUIDE.md
+*.docx
+*.zip
+target/
+.idea/
+*.iml
