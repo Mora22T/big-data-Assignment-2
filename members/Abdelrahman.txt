@@ -1,0 +1,27 @@
+// Abdelrahman (Member 1): MongoDB queries
+// Import (run in the terminal, not in mongosh):
+// mongoimport --db moviesDB --collection moviesColl --file /mds.json --jsonArray
+
+use moviesDB
+
+// Query 1: indexing
+// Titles whose only genre is Horror, newest first.
+// Documents examined without the index, then with it (the plan should change to IXSCAN).
+db.moviesColl.find({ genre: "Horror" }).sort({ released_at: -1 }).explain("executionStats").executionStats.totalDocsExamined
+
+db.moviesColl.createIndex({ genre: 1, released_at: -1 })
+
+db.moviesColl.find({ genre: "Horror" }).sort({ released_at: -1 }).explain("executionStats").executionStats.totalDocsExamined
+
+db.moviesColl.find({ genre: "Horror" }).sort({ released_at: -1 }).explain().queryPlanner.winningPlan.inputStage.stage
+
+db.moviesColl.find({ genre: "Horror" }, { _id: 0, name: 1, released_at: 1, imdb_rating: 1 }).sort({ released_at: -1 }).limit(10)
+
+// Query 2: logical operators ($and, $or, $not)
+// Comedy or animation titles from Japan or the United Kingdom, leaving out the 18+ ones.
+// Titles with an empty content_rating are kept.
+db.moviesColl.find({ $and: [ { $or: [ { genre: /^Comedy/ }, { genre: /^Animation/ } ] }, { $or: [ { country: "Japan" }, { country: "United Kingdom" } ] }, { content_rating: { $not: /^18/ } } ] }, { _id: 0, name: 1, genre: 1, country: 1, content_rating: 1 })
+
+// Query 3 (bonus): aggregation
+// Average rating and number of titles for each type and first genre, best first
+db.moviesColl.aggregate([ { $match: { genre: { $nin: ["", null] }, imdb_rating: { $nin: ["", null] } } }, { $group: { _id: { type: "$type", genre: { $first: { $split: ["$genre", ","] } } }, avgRating: { $avg: { $toDouble: { $first: { $split: ["$imdb_rating", "/"] } } } }, titles: { $sum: 1 } } }, { $sort: { avgRating: -1 } }, { $project: { _id: 0, type: "$_id.type", genre: "$_id.genre", avgRating: { $round: ["$avgRating", 1] }, titles: 1 } } ]).toArray()
